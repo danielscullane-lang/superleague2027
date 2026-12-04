@@ -6,37 +6,55 @@ const CFG = window.APP_CONFIG || {};
 const $ = (id) => document.getElementById(id);
 const state = { token: localStorage.getItem("slp_token"), me: null, fixtures: [], round: null };
 
-// Club colours for the fallback badges. To use a real club logo, drop a PNG
-// into assets/logos/<slug>.png (for example assets/logos/wigan-warriors.png)
-// and add the slug to LOGO_FILES below.
-const LOGO_FILES = new Set([
+// Club badges. Each club shows its official badge, loaded from the Super
+// League website by its image id. To host a badge yourself instead, drop a
+// PNG into assets/logos/<slug>.png (for example assets/logos/wigan-warriors.png)
+// and add the slug to LOCAL_LOGOS. If a badge cannot load, the club's
+// initials in its colours show instead.
+const LOCAL_LOGOS = new Set([
   // "wigan-warriors",
 ]);
+const LOGO_BASE = "https://www.superleague.co.uk/addons/rugbyleague/frontend/_img/";
 const CLUBS = {
-  "Bradford Bulls": ["BRA", "#c8102e", "#ffb81c"],
-  "Castleford Tigers": ["CAS", "#f7a800", "#000000"],
-  "Catalans Dragons": ["CAT", "#e2001a", "#ffd200"],
-  "Huddersfield Giants": ["HUD", "#7a1f3d", "#f2a900"],
-  "Hull FC": ["HFC", "#000000", "#ffffff"],
-  "Hull KR": ["HKR", "#e30613", "#ffffff"],
-  "Leeds Rhinos": ["LEE", "#1d3a8a", "#f7c200"],
-  "Leigh Leopards": ["LEI", "#e4002b", "#ffffff"],
-  "London Broncos": ["LON", "#002f6c", "#e4002b"],
-  "St Helens": ["STH", "#ffffff", "#e30613"],
-  "Toulouse Olympique XIII": ["TOU", "#6a2c91", "#ffffff"],
-  "Wakefield Trinity": ["WAK", "#0055a4", "#e30613"],
-  "Warrington Wolves": ["WAR", "#003a8c", "#ffcc00"],
-  "Wigan Warriors": ["WIG", "#c8102e", "#ffffff"],
-  "York RLFC": ["YOR", "#000000", "#d4af37"],
+  "Bradford Bulls": ["BRA", "#c8102e", "#ffb81c", 33440, "Bulls"],
+  "Castleford Tigers": ["CAS", "#f7a800", "#000000", 33448, "Tigers"],
+  "Catalans Dragons": ["CAT", "#e2001a", "#ffd200", 49006, "Dragons"],
+  "Huddersfield Giants": ["HUD", "#7a1f3d", "#f2a900", 33466, "Giants"],
+  "Hull FC": ["HFC", "#000000", "#ffffff", 33467, "Hull FC"],
+  "Hull KR": ["HKR", "#e30613", "#ffffff", 33512, "Robins"],
+  "Leeds Rhinos": ["LEE", "#1d3a8a", "#f7c200", 33476, "Rhinos"],
+  "Leigh Leopards": ["LEI", "#e4002b", "#ffffff", 5, "Leopards"],
+  "London Broncos": ["LON", "#002f6c", "#e4002b", 33479, "Broncos"],
+  "St Helens": ["STH", "#ffffff", "#e30613", 33498, "Saints"],
+  "Toulouse Olympique XIII": ["TOU", "#6a2c91", "#ffffff", 116, "Toulouse"],
+  "Wakefield Trinity": ["WAK", "#0055a4", "#e30613", 33502, "Trinity"],
+  "Warrington Wolves": ["WAR", "#003a8c", "#ffcc00", 33503, "Wolves"],
+  "Wigan Warriors": ["WIG", "#c8102e", "#ffffff", 33507, "Warriors"],
+  "York RLFC": ["YOR", "#000000", "#d4af37", 17, "York"],
 };
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-function badge(team) {
-  const [abbr, bg, fg] = CLUBS[team] || [team.slice(0, 3).toUpperCase(), "#555", "#fff"];
-  const img = LOGO_FILES.has(slug(team)) ? `<img src="assets/logos/${slug(team)}.png" alt="">` : "";
-  return `<span class="badge" style="background:${bg};color:${fg}">${img}${abbr}</span>`;
+function badge(team, size = "") {
+  const [abbr, bg, fg, id] = CLUBS[team] || [team.slice(0, 3).toUpperCase(), "#555", "#fff"];
+  const src = LOCAL_LOGOS.has(slug(team)) ? `assets/logos/${slug(team)}.png` : id ? `${LOGO_BASE}${id}_full.png` : "";
+  const img = src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : "";
+  return `<span class="badge ${size}" title="${esc(team)}"><span class="badge-fallback" style="background:${bg};color:${fg}">${abbr}</span>${img}</span>`;
+}
+
+// Short club name for tight spaces on phones.
+const nick = (team) => (CLUBS[team] ? CLUBS[team][4] : team);
+
+// Coloured monogram for each player's team in the table.
+const AVATAR_COLOURS = ["#ce1124", "#002654", "#f5c400", "#1f7a3a", "#7a1f3d", "#0055a4", "#e86a10", "#5b2c91"];
+function avatar(name) {
+  const words = String(name).trim().split(/\s+/);
+  const initials = (words.length > 1 ? words[0][0] + words[1][0] : String(name).slice(0, 2)).toUpperCase();
+  let h = 0;
+  for (const c of String(name)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const bg = AVATAR_COLOURS[h % AVATAR_COLOURS.length];
+  return `<span class="avatar" style="background:${bg};color:${bg === "#f5c400" ? "#12123a" : "#fff"}">${esc(initials)}</span>`;
 }
 
 const ukDate = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short" });
@@ -152,35 +170,44 @@ function renderFixtures() {
   const list = state.fixtures.filter((f) => f.round === state.round);
   const total = list.reduce((n, f) => n + (f.points || 0), 0);
   const played = list.some((f) => f.home_score != null);
+  const done = list.filter((f) => f.pred_home != null).length;
+  const open = list.filter((f) => !f.locked).length;
   $("fixture-list").innerHTML =
-    (played ? `<p class="round-total">Your points this round: <b>${total}</b></p>` : "") +
+    `<div class="round-summary">
+      <div><span class="rs-label">Round</span><span class="rs-value">${state.round}</span></div>
+      <div><span class="rs-label">Predicted</span><span class="rs-value">${done}/${list.length}</span></div>
+      <div><span class="rs-label">${played ? "Your points" : "Still open"}</span><span class="rs-value gold">${played ? total : open}</span></div>
+    </div>` +
     list
       .map((f) => {
         const ko = new Date(f.kickoff);
-        const when = `${ukDate.format(ko)} ${f.time_confirmed ? ukTime.format(ko) : "time TBC"}`;
+        const when = `${ukDate.format(ko)} &middot; ${f.time_confirmed ? ukTime.format(ko) : "time TBC"}`;
         const hasPred = f.pred_home != null;
-        let right;
+        let middle, foot;
         if (!f.locked) {
-          right = `<form class="pred" data-id="${f.id}">
-              <input type="number" min="0" max="150" name="h" value="${hasPred ? f.pred_home : ""}" aria-label="${esc(f.home_team)} score" required>
-              <span>-</span>
-              <input type="number" min="0" max="150" name="a" value="${hasPred ? f.pred_away : ""}" aria-label="${esc(f.away_team)} score" required>
-              <button type="submit">${hasPred ? "Update" : "Save"}</button>
-            </form>`;
+          middle = `<div class="pred">
+              <input type="number" min="0" max="150" name="h" value="${hasPred ? f.pred_home : ""}" aria-label="${esc(f.home_team)} score" placeholder="-" required>
+              <span class="dash">v</span>
+              <input type="number" min="0" max="150" name="a" value="${hasPred ? f.pred_away : ""}" aria-label="${esc(f.away_team)} score" placeholder="-" required>
+            </div>`;
+          foot = `<button type="submit" class="save">${hasPred ? "Update prediction" : "Save prediction"}</button>`;
         } else {
-          const result = f.home_score != null ? `<span class="result">FT ${f.home_score}-${f.away_score}</span>` : `<span class="muted">Awaiting result</span>`;
-          const mine = hasPred ? `You: ${f.pred_home}-${f.pred_away}` : `<span class="muted">No prediction</span>`;
+          middle = f.home_score != null
+            ? `<div class="scoreline"><span>${f.home_score}</span><span>${f.away_score}</span></div><div class="ft">Full time</div>`
+            : `<div class="scoreline pending"><span>-</span><span>-</span></div><div class="ft">Awaiting result</div>`;
+          const mine = hasPred ? `Your prediction <b>${f.pred_home}-${f.pred_away}</b>` : `<span class="muted">No prediction</span>`;
           const pts = f.points != null ? `<span class="pts pts-${f.points}">${f.points} pts</span>` : "";
-          right = `<div class="locked">${result}<span>${mine}</span>${pts}</div>`;
+          foot = `<div class="locked">${mine}${pts}</div>`;
         }
-        return `<div class="fixture card">
-            <div class="when">${when}${f.locked ? ' <span class="lock">Locked</span>' : ""}<span class="venue">${esc(f.venue || "")}</span></div>
-            <div class="teams">
-              <div class="team">${badge(f.home_team)}<span>${esc(f.home_team)}</span></div>
-              <div class="team">${badge(f.away_team)}<span>${esc(f.away_team)}</span></div>
+        return `<form class="fixture${f.locked ? " is-locked" : ""}${hasPred ? " has-pred" : ""}" data-id="${f.id}">
+            <div class="when"><span>${when}</span>${f.locked ? '<span class="lock">Locked</span>' : hasPred ? '<span class="tick">Saved</span>' : ""}<span class="venue">${esc(f.venue || "")}</span></div>
+            <div class="matchup">
+              <div class="side home">${badge(f.home_team, "lg")}<span class="name"><span class="full">${esc(f.home_team)}</span><span class="short">${esc(nick(f.home_team))}</span></span></div>
+              <div class="middle">${middle}</div>
+              <div class="side away">${badge(f.away_team, "lg")}<span class="name"><span class="full">${esc(f.away_team)}</span><span class="short">${esc(nick(f.away_team))}</span></span></div>
             </div>
-            ${right}
-          </div>`;
+            <div class="foot">${foot}</div>
+          </form>`;
       })
       .join("");
 }
@@ -220,13 +247,38 @@ $("round-next").onclick = () => stepRound(1);
 
 async function loadTable() {
   try {
-    const rows = await rpc("get_table", { p_token: state.token });
+    const [rows, fixtures] = await Promise.all([
+      rpc("get_table", { p_token: state.token }),
+      state.fixtures.length ? state.fixtures : rpc("get_my_fixtures", { p_token: state.token }),
+    ]);
+    state.fixtures = fixtures;
+    const resulted = fixtures.filter((f) => f.home_score != null);
+    const lastRound = resulted.length ? Math.max(...resulted.map((f) => f.round)) : 0;
+    $("board-games").innerHTML = lastRound
+      ? `<span>After round</span><b>${lastRound}</b>`
+      : `<span>Season starts</span><b>R1</b>`;
+    const mine = state.me ? state.me.team_name || state.me.name : null;
+    const medal = ["gold", "silver", "bronze"];
+    $("podium").innerHTML = rows.length && rows.some((r) => r.total > 0)
+      ? rows
+          .slice(0, 3)
+          .map(
+            (r, i) => `<div class="podium-card ${medal[r.position - 1] || ""} p${i + 1}">
+              <div class="podium-pos">${r.position}</div>
+              ${avatar(r.team_name)}
+              <div class="podium-name">${esc(r.team_name)}</div>
+              <div class="podium-pts"><b>${r.total}</b> pts</div>
+            </div>`
+          )
+          .join("")
+      : "";
     $("table-body").innerHTML = rows
       .map(
-        (r) => `<tr>
-          <td>${r.position}</td><td class="left">${esc(r.team_name)}</td>
+        (r) => `<tr class="${r.position === 1 && r.total > 0 ? "leader " : ""}${r.team_name === mine ? "me" : ""}">
+          <td class="c-pos"><span class="pos ${r.total > 0 ? medal[r.position - 1] || "" : ""}">${r.position}</span></td>
+          <td class="left"><div class="c-team">${avatar(r.team_name)}<span class="team-name">${esc(r.team_name)}</span>${r.team_name === mine ? '<span class="you">You</span>' : ""}</div></td>
           <td>${r.winners}</td><td>${r.margins}</td><td>${r.scores}</td><td>${r.reversed}</td>
-          <td class="total">${r.total}</td></tr>`
+          <td class="c-pts"><span class="total">${r.total}</span></td></tr>`
       )
       .join("");
   } catch (e) {
@@ -275,7 +327,7 @@ function renderAdminFixtures() {
     .filter((f) => f.round === adminRound)
     .map(
       (f) => `<form class="admin-row" data-id="${f.id}">
-        <span class="admin-teams">${esc(f.home_team)} v ${esc(f.away_team)}</span>
+        <span class="admin-teams">${badge(f.home_team, "sm")} ${esc(f.home_team)} <span class="muted">v</span> ${badge(f.away_team, "sm")} ${esc(f.away_team)}</span>
         <input type="number" min="0" name="h" value="${f.home_score ?? ""}" aria-label="Home score">
         <span>-</span>
         <input type="number" min="0" name="a" value="${f.away_score ?? ""}" aria-label="Away score">

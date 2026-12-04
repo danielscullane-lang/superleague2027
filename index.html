@@ -6,15 +6,18 @@
   <meta name="robots" content="noindex, nofollow">
   <title>UCAN with UCLAN Super League Predictions Table 2027</title>
   <link rel="icon" href="assets/brand-logo.svg">
+  <meta name="theme-color" content="#12123a">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="brand">
-    <img src="assets/brand-logo.svg" alt="" class="brand-logo">
-    <div>
+    <!-- Logo slot: add assets/logo.png and it is used automatically; until then the interim SVG shows. -->
+    <img src="assets/logo.png" onerror="this.onerror=null;this.src='assets/brand-logo.svg'" alt="UCAN with UCLAN Super League" class="brand-logo">
+    <div class="brand-text">
       <div class="brand-kicker">UCAN with UCLAN</div>
       <h1>Super League Predictions Table 2027</h1>
     </div>
+    <div class="flag-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   </header>
 
   <nav id="nav" hidden>
@@ -80,22 +83,33 @@
     </section>
 
     <section id="view-table" hidden>
-      <div class="card table-wrap">
-        <table class="league">
-          <thead>
-            <tr>
-              <th>Pos</th><th class="left">Team</th>
-              <th title="Correct winners">Win</th>
-              <th title="Correct margins (within 6)">Mgn</th>
-              <th title="Exact scores">Exact</th>
-              <th title="Exact reversed scorelines">Rev</th>
-              <th>Pts</th>
-            </tr>
-          </thead>
-          <tbody id="table-body"></tbody>
-        </table>
+      <div id="podium" class="podium"></div>
+      <div class="league-board">
+        <div class="board-head">
+          <img src="assets/logo.png" onerror="this.onerror=null;this.src='assets/brand-logo.svg'" alt="" class="board-logo">
+          <div>
+            <div class="board-kicker">UCAN with UCLAN</div>
+            <div class="board-title">Predictions Table 2027</div>
+          </div>
+          <div id="board-games" class="board-games"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="league">
+            <thead>
+              <tr>
+                <th class="c-pos">Pos</th><th class="left">Team</th>
+                <th title="Correct winners"><span class="full">Winners</span><span class="short">W</span></th>
+                <th title="Correct margins (within 6)"><span class="full">Margins</span><span class="short">M</span></th>
+                <th title="Exact scores"><span class="full">Scores</span><span class="short">S</span></th>
+                <th title="Exact reversed scorelines"><span class="full">Reverse</span><span class="short">R</span></th>
+                <th class="c-pts">Pts</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
       </div>
-      <p class="muted small">Win: correct winners. Mgn: correct margins (within 6). Exact: exact scores. Rev: exact reversed scorelines.</p>
+      <p class="muted small key">W: correct winners. M: correct margins (within 6). S: correct scores. R: correct reverse scorelines.</p>
     </section>
 
     <section id="view-admin" hidden>
