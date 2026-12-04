@@ -32,7 +32,7 @@
     <section id="view-login" class="card narrow">
       <h2>Log in</h2>
       <form id="login-form">
-        <label>Name <input id="login-name" autocomplete="username" required></label>
+        <label>First name <input id="login-name" autocomplete="username" required></label>
         <label>PIN <input id="login-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required></label>
         <button type="submit">Log in</button>
       </form>
@@ -43,7 +43,7 @@
       <h2>Set up the league</h2>
       <p>You are the first person here, so you will be the admin. Choose your name and a 4-digit PIN you will remember.</p>
       <form id="setup-form">
-        <label>Your name <input id="setup-name" autocomplete="username" required></label>
+        <label>Your first name <input id="setup-name" autocomplete="username" required></label>
         <label>Choose a PIN <input id="setup-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required></label>
         <button type="submit">Create admin login</button>
       </form>
@@ -110,7 +110,7 @@
         <h2>Players</h2>
         <ul id="admin-players"></ul>
         <form id="player-form" class="inline">
-          <input id="player-name" placeholder="Name" required>
+          <input id="player-name" placeholder="First name" required>
           <input id="player-pin" placeholder="4-digit PIN" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
           <button type="submit">Add player / reset PIN</button>
         </form>
