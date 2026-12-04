@@ -68,7 +68,7 @@
         <select id="round-select"></select>
         <button id="round-next" aria-label="Next round">&rsaquo;</button>
       </div>
-      <p class="muted small">Exact scores only. No draws: golden point means you must pick a winner. Each game locks at kick-off (UK time shown).</p>
+      <p class="muted small">Exact scores only. No draws: golden point means you must pick a winner. Every round locks at 17:00 UK time on the Thursday of its week, so get your picks in early.</p>
       <div id="fixture-list"></div>
       <details class="card rules">
         <summary>How points work</summary>
@@ -110,6 +110,10 @@
         </div>
       </div>
       <p class="muted small key">W: correct winners. M: correct margins (within 6). S: correct scores. R: correct reverse scorelines.</p>
+      <details class="card changelog">
+        <summary>Admin change log <span class="muted small">(every admin action, for transparency)</span></summary>
+        <ul id="change-log"></ul>
+      </details>
     </section>
 
     <section id="view-admin" hidden>
@@ -119,6 +123,18 @@
           <select id="admin-round"></select>
         </div>
         <div id="admin-fixtures"></div>
+      </div>
+      <div class="card">
+        <h2>Reopen a locked round</h2>
+        <p class="muted small">Rounds lock at 17:00 UK time on the Thursday of their week. Reopening is logged and everyone can see it in the change log. Games that have kicked off stay locked.</p>
+        <form id="reopen-form" class="inline">
+          <select id="reopen-round" aria-label="Round"></select>
+          <input id="reopen-player" placeholder="Player name (blank = everyone)">
+          <input id="reopen-hours" type="number" min="1" max="72" value="2" aria-label="Hours" title="Hours">
+          <input id="reopen-reason" placeholder="Reason (required)" required minlength="5">
+          <button type="submit">Reopen</button>
+          <button type="button" id="close-round" class="secondary">Close it again now</button>
+        </form>
       </div>
       <div class="card">
         <h2>Players</h2>
@@ -131,6 +147,34 @@
       </div>
     </section>
   </main>
+
+  <div id="wizard" class="wizard" hidden>
+    <div class="wz-panel" role="dialog" aria-modal="true" aria-label="Enter predictions">
+      <div class="wz-top">
+        <span id="wz-round"></span>
+        <span id="wz-count"></span>
+        <button type="button" id="wz-close" class="wz-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="wz-dots" class="wz-dots"></div>
+      <div id="wz-when" class="wz-when"></div>
+      <div class="wz-match">
+        <button type="button" class="wz-side" data-side="h"><span id="wz-hbadge"></span><span id="wz-hname" class="wz-name"></span><span id="wz-h" class="wz-score"></span></button>
+        <span class="wz-v">v</span>
+        <button type="button" class="wz-side" data-side="a"><span id="wz-abadge"></span><span id="wz-aname" class="wz-name"></span><span id="wz-a" class="wz-score"></span></button>
+      </div>
+      <div id="wz-hint" class="wz-hint"></div>
+      <div class="keypad" id="keypad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="clear" class="k-fn">Clear</button><button type="button" data-k="0">0</button><button type="button" data-k="back" class="k-fn" aria-label="Delete">&#9003;</button>
+      </div>
+      <div class="wz-nav">
+        <button type="button" id="wz-prev" class="secondary">&lsaquo; Back</button>
+        <button type="button" id="wz-next" class="save"></button>
+      </div>
+    </div>
+  </div>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
