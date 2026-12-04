@@ -431,6 +431,24 @@ begin
   perform _log(a.id, case when existed then 'PIN reset' else 'Player added' end, null, trim(p_name));
 end $$;
 
+-- Deletes a player for good: their login, predictions and table row.
+-- The admin cannot delete themselves. Logged in the change log.
+create or replace function admin_delete_player(p_token uuid, p_player_id bigint)
+returns void language plpgsql security definer set search_path = public, extensions as $$
+declare a players; v players;
+begin
+  a := _require_admin(p_token);
+  select * into v from players where id = p_player_id;
+  if v.id is null then raise exception 'Unknown player'; end if;
+  if v.id = a.id then raise exception 'You cannot delete yourself'; end if;
+  if v.is_admin and (select count(*) from players where is_admin) <= 1 then
+    raise exception 'You cannot delete the last admin';
+  end if;
+  delete from players where id = v.id;
+  perform _log(a.id, 'Player deleted', null,
+               v.name || coalesce(' (' || v.team_name || ')', '') || ', with all their predictions');
+end $$;
+
 -- ---------------------------------------------------------------- grants
 
 revoke execute on all functions in schema public from public, anon, authenticated;
@@ -440,7 +458,7 @@ grant execute on function
   admin_set_result(uuid, bigint, int, int), admin_set_kickoff(uuid, bigint, timestamptz),
   admin_list_players(uuid), admin_upsert_player(uuid, text, text),
   admin_set_teams(uuid, bigint, text, text), admin_reopen_round(uuid, int, text, int, text),
-  admin_close_round(uuid, int), get_change_log(uuid)
+  admin_close_round(uuid, int), get_change_log(uuid), admin_delete_player(uuid, bigint)
 to anon;
 
 -- ---------------------------------------------------------------- first admin
