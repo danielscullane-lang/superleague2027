@@ -36,7 +36,11 @@ const CLUBS = {
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+const ROUND_NAMES = { 30: "Play-offs: Eliminators", 31: "Play-offs: Semi-finals", 32: "Grand Final" };
+const roundName = (r) => ROUND_NAMES[r] || `Round ${r}`;
+
 function badge(team, size = "") {
+  if (team === "TBC") return `<span class="badge ${size}" title="To be confirmed"><span class="badge-fallback tbc">?</span></span>`;
   const [abbr, bg, fg, id] = CLUBS[team] || [team.slice(0, 3).toUpperCase(), "#555", "#fff"];
   const src = LOCAL_LOGOS.has(slug(team)) ? `assets/logos/${slug(team)}.png` : id ? `${LOGO_BASE}${id}_full.png` : "";
   const img = src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : "";
@@ -58,6 +62,11 @@ function avatar(name) {
 }
 
 const ukDate = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short" });
+const ukDayTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+function countdown(ms) {
+  const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+  return d > 0 ? `${d}d ${h}h` : h > 0 ? `${h}h ${m % 60}m` : `${Math.max(m % 60, 1)}m`;
+}
 const ukTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit" });
 
 function toast(msg, isError = false) {
@@ -152,7 +161,7 @@ function defaultRound(fixtures) {
 }
 
 function fillRoundSelect(sel, rounds, current) {
-  sel.innerHTML = rounds.map((r) => `<option value="${r}" ${r === current ? "selected" : ""}>Round ${r}</option>`).join("");
+  sel.innerHTML = rounds.map((r) => `<option value="${r}" ${r === current ? "selected" : ""}>${roundName(r)}</option>`).join("");
 }
 
 async function loadFixtures() {
@@ -172,19 +181,33 @@ function renderFixtures() {
   const played = list.some((f) => f.home_score != null);
   const done = list.filter((f) => f.pred_home != null).length;
   const open = list.filter((f) => !f.locked).length;
+  const first = list[0];
+  let lockLine = "";
+  if (first && first.round_lock_at) {
+    const lockAt = new Date(first.round_lock_at);
+    const reopened = first.reopened_until ? new Date(first.reopened_until) : null;
+    if (reopened) lockLine = `<div class="lock-line reopened">Reopened by the admin until ${ukDayTime.format(reopened)}</div>`;
+    else if (Date.now() < lockAt) lockLine = `<div class="lock-line">Round locks <b>${ukDayTime.format(lockAt)}</b> UK time &middot; <span class="cd">${countdown(lockAt - Date.now())} to go</span></div>`;
+    else lockLine = `<div class="lock-line closed">Round locked at ${ukDayTime.format(lockAt)}</div>`;
+  }
+  const canEnter = list.some((f) => !f.locked && !f.teams_tbc);
   $("fixture-list").innerHTML =
     `<div class="round-summary">
-      <div><span class="rs-label">Round</span><span class="rs-value">${state.round}</span></div>
+      <div><span class="rs-label">${state.round >= 30 ? "Stage" : "Round"}</span><span class="rs-value${state.round >= 30 ? " rs-small" : ""}">${state.round >= 30 ? esc(roundName(state.round).replace("Play-offs: ", "")) : state.round}</span></div>
       <div><span class="rs-label">Predicted</span><span class="rs-value">${done}/${list.length}</span></div>
       <div><span class="rs-label">${played ? "Your points" : "Still open"}</span><span class="rs-value gold">${played ? total : open}</span></div>
-    </div>` +
+    </div>${lockLine}` +
+    (canEnter ? `<button type="button" class="wizard-start" id="wizard-start">Enter predictions one game at a time</button>` : "") +
     list
       .map((f) => {
         const ko = new Date(f.kickoff);
         const when = `${ukDate.format(ko)} &middot; ${f.time_confirmed ? ukTime.format(ko) : "time TBC"}`;
         const hasPred = f.pred_home != null;
         let middle, foot;
-        if (!f.locked) {
+        if (!f.locked && f.teams_tbc) {
+          middle = `<div class="ft">Teams to be confirmed</div>`;
+          foot = "";
+        } else if (!f.locked) {
           middle = `<div class="pred">
               <input type="number" min="0" max="150" name="h" value="${hasPred ? f.pred_home : ""}" aria-label="${esc(f.home_team)} score" placeholder="-" required>
               <span class="dash">v</span>
@@ -202,9 +225,9 @@ function renderFixtures() {
         return `<form class="fixture${f.locked ? " is-locked" : ""}${hasPred ? " has-pred" : ""}" data-id="${f.id}">
             <div class="when"><span>${when}</span>${f.locked ? '<span class="lock">Locked</span>' : hasPred ? '<span class="tick">Saved</span>' : ""}<span class="venue">${esc(f.venue || "")}</span></div>
             <div class="matchup">
-              <div class="side home">${badge(f.home_team, "lg")}<span class="name"><span class="full">${esc(f.home_team)}</span><span class="short">${esc(nick(f.home_team))}</span></span></div>
+              <div class="side home">${badge(f.home_team, "lg")}<span class="name"><span class="full">${f.home_team === "TBC" ? "To be confirmed" : esc(f.home_team)}</span><span class="short">${esc(nick(f.home_team))}</span></span></div>
               <div class="middle">${middle}</div>
-              <div class="side away">${badge(f.away_team, "lg")}<span class="name"><span class="full">${esc(f.away_team)}</span><span class="short">${esc(nick(f.away_team))}</span></span></div>
+              <div class="side away">${badge(f.away_team, "lg")}<span class="name"><span class="full">${f.away_team === "TBC" ? "To be confirmed" : esc(f.away_team)}</span><span class="short">${esc(nick(f.away_team))}</span></span></div>
             </div>
             <div class="foot">${foot}</div>
           </form>`;
@@ -227,6 +250,126 @@ $("fixture-list").addEventListener("submit", async (e) => {
   }
 });
 
+// ------------------------------------------------------------ one game at a time, with number pad
+
+const wz = { games: [], i: 0, h: "", a: "", side: "h" };
+
+function openWizard(startId) {
+  wz.games = state.fixtures.filter((f) => f.round === state.round && !f.locked && !f.teams_tbc);
+  if (!wz.games.length) return;
+  const firstEmpty = wz.games.findIndex((f) => f.pred_home == null);
+  wz.i = startId != null ? Math.max(0, wz.games.findIndex((f) => f.id === startId)) : Math.max(0, firstEmpty);
+  loadWizardGame();
+  $("wizard").hidden = false;
+  document.body.classList.add("no-scroll");
+}
+
+function closeWizard() {
+  $("wizard").hidden = true;
+  document.body.classList.remove("no-scroll");
+  loadFixtures();
+}
+
+function loadWizardGame() {
+  const f = wz.games[wz.i];
+  wz.h = f.pred_home != null ? String(f.pred_home) : "";
+  wz.a = f.pred_away != null ? String(f.pred_away) : "";
+  wz.side = "h";
+  const ko = new Date(f.kickoff);
+  $("wz-round").textContent = roundName(f.round);
+  $("wz-count").textContent = `Game ${wz.i + 1} of ${wz.games.length}`;
+  $("wz-when").innerHTML = `${ukDate.format(ko)} &middot; ${f.time_confirmed ? ukTime.format(ko) : "time TBC"}${f.venue ? ` &middot; ${esc(f.venue)}` : ""}`;
+  $("wz-hbadge").innerHTML = badge(f.home_team, "xl");
+  $("wz-abadge").innerHTML = badge(f.away_team, "xl");
+  $("wz-hname").textContent = f.home_team;
+  $("wz-aname").textContent = f.away_team;
+  $("wz-dots").innerHTML = wz.games
+    .map((g, j) => `<span class="${j === wz.i ? "now" : g.pred_home != null ? "done" : ""}"></span>`)
+    .join("");
+  paintWizard();
+}
+
+function paintWizard() {
+  const f = wz.games[wz.i];
+  $("wz-h").textContent = wz.h === "" ? "-" : wz.h;
+  $("wz-a").textContent = wz.a === "" ? "-" : wz.a;
+  document.querySelectorAll(".wz-side").forEach((b) => b.classList.toggle("active", b.dataset.side === wz.side));
+  const both = wz.h !== "" && wz.a !== "";
+  const draw = both && Number(wz.h) === Number(wz.a);
+  const team = wz.side === "h" ? f.home_team : f.away_team;
+  $("wz-hint").className = "wz-hint" + (draw ? " warn" : "");
+  $("wz-hint").textContent = draw ? "No draws: golden point, so pick a winner" : both ? "Happy with that? Save it" : `Tap in the ${nick(team)} score`;
+  const last = wz.i === wz.games.length - 1;
+  $("wz-next").textContent = !both ? (wz.side === "h" ? "Next: " + nick(f.away_team) + " score" : "Next") : last ? "Save and finish" : "Save and next game";
+  $("wz-next").disabled = draw || (both ? false : (wz.side === "h" ? wz.h === "" : wz.a === ""));
+  $("wz-prev").disabled = wz.i === 0 && wz.side === "h";
+}
+
+function wizardKey(k) {
+  const cur = wz[wz.side];
+  if (k === "clear") wz[wz.side] = "";
+  else if (k === "back") wz[wz.side] = cur.slice(0, -1);
+  else {
+    const next = (cur === "0" ? "" : cur) + k;
+    if (Number(next) <= 150) wz[wz.side] = next;
+  }
+  paintWizard();
+}
+
+async function wizardNext() {
+  if (wz.h === "" || wz.a === "") {
+    wz.side = wz.h === "" ? "h" : "a";
+    paintWizard();
+    return;
+  }
+  const f = wz.games[wz.i];
+  const h = Number(wz.h), a = Number(wz.a);
+  if (h === a) return;
+  $("wz-next").disabled = true;
+  try {
+    await rpc("save_prediction", { p_token: state.token, p_fixture_id: f.id, p_home: h, p_away: a });
+    f.pred_home = h;
+    f.pred_away = a;
+  } catch (err) {
+    toast(err.message, true);
+    return paintWizard();
+  }
+  if (wz.i < wz.games.length - 1) {
+    wz.i++;
+    loadWizardGame();
+    toast("Saved");
+  } else {
+    toast("All saved. Good luck!");
+    closeWizard();
+  }
+}
+
+$("keypad").addEventListener("click", (e) => {
+  const k = e.target.closest("button")?.dataset.k;
+  if (k) wizardKey(k);
+});
+document.querySelectorAll(".wz-side").forEach((b) => (b.onclick = () => { wz.side = b.dataset.side; paintWizard(); }));
+$("wz-next").onclick = wizardNext;
+$("wz-prev").onclick = () => {
+  if (wz.side === "a") wz.side = "h";
+  else if (wz.i > 0) { wz.i--; loadWizardGame(); return; }
+  paintWizard();
+};
+$("wz-close").onclick = closeWizard;
+document.addEventListener("keydown", (e) => {
+  if ($("wizard").hidden) return;
+  if (/^[0-9]$/.test(e.key)) wizardKey(e.key);
+  else if (e.key === "Backspace") wizardKey("back");
+  else if (e.key === "Enter") { e.preventDefault(); if (!$("wz-next").disabled) wizardNext(); }
+  else if (e.key === "Tab") { e.preventDefault(); wz.side = wz.side === "h" ? "a" : "h"; paintWizard(); }
+  else if (e.key === "Escape") closeWizard();
+});
+$("fixture-list").addEventListener("click", (e) => {
+  if (e.target.id === "wizard-start") return openWizard();
+  const card = e.target.closest(".fixture");
+  if (card && e.target.closest(".badge") && !card.classList.contains("is-locked")) openWizard(Number(card.dataset.id));
+});
+
 $("round-select").addEventListener("change", (e) => {
   state.round = Number(e.target.value);
   renderFixtures();
@@ -247,10 +390,16 @@ $("round-next").onclick = () => stepRound(1);
 
 async function loadTable() {
   try {
-    const [rows, fixtures] = await Promise.all([
+    const [rows, fixtures, log] = await Promise.all([
       rpc("get_table", { p_token: state.token }),
       state.fixtures.length ? state.fixtures : rpc("get_my_fixtures", { p_token: state.token }),
+      rpc("get_change_log", { p_token: state.token }).catch(() => []),
     ]);
+    $("change-log").innerHTML = log.length
+      ? log
+          .map((c) => `<li><span class="cl-when">${ukDayTime.format(new Date(c.at))}</span> <b>${esc(c.action)}</b>${c.round ? ` <span class="cl-round">${esc(roundName(c.round))}</span>` : ""} ${esc(c.details)} <span class="muted">by ${esc(c.admin)}</span></li>`)
+          .join("")
+      : `<li class="muted">Nothing yet.</li>`;
     state.fixtures = fixtures;
     const resulted = fixtures.filter((f) => f.home_score != null);
     const lastRound = resulted.length ? Math.max(...resulted.map((f) => f.round)) : 0;
@@ -302,6 +451,10 @@ async function loadAdmin() {
       adminRound = awaiting ? awaiting.round : defaultRound(fixtures);
     }
     fillRoundSelect($("admin-round"), roundsOf(fixtures), adminRound);
+    // Hide the reopen panel until the database has the round-lock update.
+    $("reopen-form").closest(".card").hidden = !fixtures.length || !("round_lock_at" in fixtures[0]);
+    const lockedRounds = roundsOf(fixtures).filter((r) => fixtures.some((f) => f.round === r && Date.now() >= new Date(f.round_lock_at)));
+    fillRoundSelect($("reopen-round"), lockedRounds.length ? lockedRounds : roundsOf(fixtures), lockedRounds[lockedRounds.length - 1]);
     renderAdminFixtures();
     $("admin-players").innerHTML = players
       .map((p) => `<li>${esc(p.name)}${p.team_name ? ` <span class="muted">(${esc(p.team_name)})</span>` : ' <span class="muted">(no team name yet)</span>'}${p.is_admin ? " <b>admin</b>" : ""}</li>`)
@@ -322,12 +475,17 @@ function toLocalInput(iso) {
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
 }
 
+const teamOptions = (cur) =>
+  ["TBC", ...Object.keys(CLUBS)].map((t) => `<option ${t === cur ? "selected" : ""}>${esc(t)}</option>`).join("");
+
 function renderAdminFixtures() {
   $("admin-fixtures").innerHTML = state.fixtures
     .filter((f) => f.round === adminRound)
     .map(
       (f) => `<form class="admin-row" data-id="${f.id}">
-        <span class="admin-teams">${badge(f.home_team, "sm")} ${esc(f.home_team)} <span class="muted">v</span> ${badge(f.away_team, "sm")} ${esc(f.away_team)}</span>
+        <span class="admin-teams">${badge(f.home_team, "sm")} ${esc(f.home_team)} <span class="muted">v</span> ${badge(f.away_team, "sm")} ${esc(f.away_team)}${f.venue && f.round >= 30 ? ` <span class="muted">(${esc(f.venue)})</span>` : ""}</span>
+        ${f.round >= 30 ? `<span class="admin-setteams"><select name="th">${teamOptions(f.home_team)}</select> v <select name="ta">${teamOptions(f.away_team)}</select>
+          <button type="submit" name="act" value="teams" class="secondary">Set teams</button></span>` : ""}
         <input type="number" min="0" name="h" value="${f.home_score ?? ""}" aria-label="Home score">
         <span>-</span>
         <input type="number" min="0" name="a" value="${f.away_score ?? ""}" aria-label="Away score">
@@ -350,7 +508,10 @@ $("admin-fixtures").addEventListener("submit", async (e) => {
   const act = e.submitter && e.submitter.value;
   const id = Number(form.dataset.id);
   try {
-    if (act === "kickoff") {
+    if (act === "teams") {
+      await rpc("admin_set_teams", { p_token: state.token, p_fixture_id: id, p_home: form.th.value, p_away: form.ta.value });
+      toast("Teams set");
+    } else if (act === "kickoff") {
       // Treat the entered time as UK time and let Postgres convert it.
       await rpc("admin_set_kickoff", { p_token: state.token, p_fixture_id: id, p_kickoff: `${form.ko.value.replace("T", " ")} Europe/London` });
       toast("Kick-off updated");
@@ -365,6 +526,31 @@ $("admin-fixtures").addEventListener("submit", async (e) => {
     toast(err.message, true);
   }
 });
+
+$("reopen-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const round = Number($("reopen-round").value);
+  const who = $("reopen-player").value.trim();
+  const hours = Number($("reopen-hours").value);
+  if (!confirm(`Reopen ${roundName(round)} for ${who || "everyone"} for ${hours} hour(s)? This goes in the change log.`)) return;
+  try {
+    await rpc("admin_reopen_round", { p_token: state.token, p_round: round, p_player_name: who, p_hours: hours, p_reason: $("reopen-reason").value });
+    toast("Round reopened and logged");
+    $("reopen-reason").value = "";
+    loadAdmin();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+$("close-round").onclick = async () => {
+  try {
+    await rpc("admin_close_round", { p_token: state.token, p_round: Number($("reopen-round").value) });
+    toast("Round closed");
+  } catch (err) {
+    toast(err.message, true);
+  }
+};
 
 $("player-form").addEventListener("submit", async (e) => {
   e.preventDefault();
