@@ -270,3 +270,5 @@ body.no-scroll { overflow: hidden; }
   .keypad button { height: 48px; }
 }
 .rs-value.rs-small { font-size: 1.05rem; padding-top: 6px; }
+button.link.danger { color: var(--red); margin-left: 6px; font-size: .85rem; }
+#admin-players li { padding: 4px 0; }

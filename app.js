@@ -457,7 +457,8 @@ async function loadAdmin() {
     fillRoundSelect($("reopen-round"), lockedRounds.length ? lockedRounds : roundsOf(fixtures), lockedRounds[lockedRounds.length - 1]);
     renderAdminFixtures();
     $("admin-players").innerHTML = players
-      .map((p) => `<li>${esc(p.name)}${p.team_name ? ` <span class="muted">(${esc(p.team_name)})</span>` : ' <span class="muted">(no team name yet)</span>'}${p.is_admin ? " <b>admin</b>" : ""}</li>`)
+      .map((p) => `<li>${esc(p.name)}${p.team_name ? ` <span class="muted">(${esc(p.team_name)})</span>` : ' <span class="muted">(no team name yet)</span>'}${p.is_admin ? " <b>admin</b>" : ""}${
+        p.name === state.me.name ? "" : ` <button type="button" class="link danger" data-del="${p.id}" data-name="${esc(p.name)}">Delete</button>`}</li>`)
       .join("");
   } catch (e) {
     toast(e.message, true);
@@ -551,6 +552,20 @@ $("close-round").onclick = async () => {
     toast(err.message, true);
   }
 };
+
+$("admin-players").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-del]");
+  if (!b) return;
+  const name = b.dataset.name;
+  if (!confirm(`Delete ${name} for good? Their login, all their predictions and their place in the table will be removed. This cannot be undone and goes in the change log.`)) return;
+  try {
+    await rpc("admin_delete_player", { p_token: state.token, p_player_id: Number(b.dataset.del) });
+    toast(`${name} deleted`);
+    loadAdmin();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
 
 $("player-form").addEventListener("submit", async (e) => {
   e.preventDefault();
