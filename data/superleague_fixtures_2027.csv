@@ -1,0 +1,203 @@
+round,date,day,kickoff_uk,kickoff_local,time_confirmed,home_team,away_team,venue,match_id,match_url,week_id
+1,2027-01-28,Thu,20:00,20:00,Y,Wakefield Trinity,Leeds Rhinos,The Diy Kitchens Stadium,275705,https://www.superleague.co.uk/match-centre/preview/275705,2047
+1,2027-01-29,Fri,20:00,20:00,Y,London Broncos,Wigan Warriors,Cherry Red Records Stadium,275707,https://www.superleague.co.uk/match-centre/preview/275707,2047
+1,2027-01-29,Fri,18:00,19:00,Y,Catalans Dragons,Castleford Tigers,Stade Gilbert Brutus,275706,https://www.superleague.co.uk/match-centre/preview/275706,2047
+1,2027-01-30,Sat,20:00,20:00,Y,Warrington Wolves,Hull KR,Halliwell Jones Stadium,275710,https://www.superleague.co.uk/match-centre/preview/275710,2047
+1,2027-01-30,Sat,17:30,17:30,Y,Leigh Leopards,Toulouse Olympique XIII,Leigh Sports Village Stadium,275709,https://www.superleague.co.uk/match-centre/preview/275709,2047
+1,2027-01-30,Sat,15:00,15:00,Y,Bradford Bulls,Hull FC,Bartercard Odsal Stadium,275708,https://www.superleague.co.uk/match-centre/preview/275708,2047
+1,2027-01-31,Sun,15:00,15:00,Y,York RLFC,St Helens,LNER Community Stadium,275711,https://www.superleague.co.uk/match-centre/preview/275711,2047
+2,2027-02-04,Thu,20:00,20:00,Y,Hull KR,Leigh Leopards,Sewell Group Craven Park,275713,https://www.superleague.co.uk/match-centre/preview/275713,2048
+2,2027-02-05,Fri,20:00,20:00,Y,St Helens,Wakefield Trinity,The BrewDog Stadium,275716,https://www.superleague.co.uk/match-centre/preview/275716,2048
+2,2027-02-05,Fri,19:30,19:30,Y,Hull FC,London Broncos,MKM Stadium,275715,https://www.superleague.co.uk/match-centre/preview/275715,2048
+2,2027-02-06,Sat,20:00,20:00,Y,Leeds Rhinos,Huddersfield Giants,AMT Headingley Stadium,275719,https://www.superleague.co.uk/match-centre/preview/275719,2048
+2,2027-02-06,Sat,17:30,18:30,Y,Toulouse Olympique XIII,York RLFC,Stade Ernest Wallon,275718,https://www.superleague.co.uk/match-centre/preview/275718,2048
+2,2027-02-06,Sat,15:00,15:00,Y,Castleford Tigers,Warrington Wolves,The OneBore Stadium,275717,https://www.superleague.co.uk/match-centre/preview/275717,2048
+2,2027-02-07,Sun,15:00,15:00,Y,Wigan Warriors,Bradford Bulls,The Brick Community Stadium,275720,https://www.superleague.co.uk/match-centre/preview/275720,2048
+3,2027-02-11,Thu,20:00,20:00,Y,Leeds Rhinos,Hull FC,AMT Headingley Stadium,275721,https://www.superleague.co.uk/match-centre/preview/275721,2049
+3,2027-02-12,Fri,20:00,20:00,Y,Wigan Warriors,Hull KR,The Brick Community Stadium,275723,https://www.superleague.co.uk/match-centre/preview/275723,2049
+3,2027-02-12,Fri,19:30,19:30,Y,Castleford Tigers,Toulouse Olympique XIII,The OneBore Stadium,275722,https://www.superleague.co.uk/match-centre/preview/275722,2049
+3,2027-02-13,Sat,20:00,21:00,Y,Catalans Dragons,St Helens,Stade Gilbert Brutus,275726,https://www.superleague.co.uk/match-centre/preview/275726,2049
+3,2027-02-13,Sat,17:30,17:30,Y,Wakefield Trinity,York RLFC,The Diy Kitchens Stadium,275725,https://www.superleague.co.uk/match-centre/preview/275725,2049
+3,2027-02-13,Sat,15:00,15:00,Y,Leigh Leopards,London Broncos,Leigh Sports Village Stadium,275724,https://www.superleague.co.uk/match-centre/preview/275724,2049
+3,2027-02-14,Sun,15:00,15:00,Y,Huddersfield Giants,Bradford Bulls,Autex Acoustics Arena,275727,https://www.superleague.co.uk/match-centre/preview/275727,2049
+4,2027-02-18,Thu,20:00,20:00,Y,Leigh Leopards,Wigan Warriors,Leigh Sports Village Stadium,275729,https://www.superleague.co.uk/match-centre/preview/275729,2050
+4,2027-02-19,Fri,18:00,19:00,Y,Toulouse Olympique XIII,Leeds Rhinos,Stade Ernest Wallon,275730,https://www.superleague.co.uk/match-centre/preview/275730,2050
+4,2027-02-20,Sat,20:00,20:00,Y,Warrington Wolves,Catalans Dragons,Halliwell Jones Stadium,275734,https://www.superleague.co.uk/match-centre/preview/275734,2050
+4,2027-02-20,Sat,20:00,20:00,Y,Hull KR,Huddersfield Giants,Sewell Group Craven Park,275733,https://www.superleague.co.uk/match-centre/preview/275733,2050
+4,2027-02-20,Sat,15:00,15:00,Y,Hull FC,Castleford Tigers,MKM Stadium,275735,https://www.superleague.co.uk/match-centre/preview/275735,2050
+4,2027-02-20,Sat,12:30,12:30,Y,London Broncos,St Helens,Cherry Red Records Stadium,275731,https://www.superleague.co.uk/match-centre/preview/275731,2050
+4,2027-02-21,Sun,15:00,15:00,Y,Bradford Bulls,York RLFC,Bartercard Odsal Stadium,275732,https://www.superleague.co.uk/match-centre/preview/275732,2050
+5,2027-02-25,Thu,20:00,20:00,Y,Wakefield Trinity,Hull KR,The Diy Kitchens Stadium,275737,https://www.superleague.co.uk/match-centre/preview/275737,2051
+5,2027-02-26,Fri,20:00,20:00,Y,Leeds Rhinos,Warrington Wolves,AMT Headingley Stadium,275739,https://www.superleague.co.uk/match-centre/preview/275739,2051
+5,2027-02-26,Fri,19:30,19:30,Y,York RLFC,London Broncos,LNER Community Stadium,275738,https://www.superleague.co.uk/match-centre/preview/275738,2051
+5,2027-02-27,Sat,20:00,20:00,Y,Wigan Warriors,Hull FC,The Brick Community Stadium,275742,https://www.superleague.co.uk/match-centre/preview/275742,2051
+5,2027-02-27,Sat,17:30,18:30,Y,Catalans Dragons,Huddersfield Giants,Stade Gilbert Brutus,275741,https://www.superleague.co.uk/match-centre/preview/275741,2051
+5,2027-02-27,Sat,12:00,12:00,Y,Bradford Bulls,Leigh Leopards,Allegiant Stadium,275740,https://www.superleague.co.uk/match-centre/preview/275740,2051
+5,2027-02-28,Sun,15:00,15:00,Y,St Helens,Castleford Tigers,The BrewDog Stadium,275743,https://www.superleague.co.uk/match-centre/preview/275743,2051
+6,2027-03-04,Thu,20:00,20:00,Y,Wigan Warriors,Wakefield Trinity,The Brick Community Stadium,275747,https://www.superleague.co.uk/match-centre/preview/275747,2052
+6,2027-03-05,Fri,20:00,20:00,Y,Leeds Rhinos,St Helens,AMT Headingley Stadium,275748,https://www.superleague.co.uk/match-centre/preview/275748,2052
+6,2027-03-06,Sat,20:00,20:00,Y,Hull KR,Warrington Wolves,Sewell Group Craven Park,275749,https://www.superleague.co.uk/match-centre/preview/275749,2052
+6,2027-03-06,Sat,TBC,TBC,N,London Broncos,Catalans Dragons,Cherry Red Records Stadium,275746,https://www.superleague.co.uk/match-centre/preview/275746,2052
+6,2027-03-06,Sat,TBC,TBC,N,Huddersfield Giants,Toulouse Olympique XIII,Autex Acoustics Arena,275745,https://www.superleague.co.uk/match-centre/preview/275745,2052
+6,2027-03-07,Sun,15:00,15:00,Y,Leigh Leopards,York RLFC,Leigh Sports Village Stadium,275750,https://www.superleague.co.uk/match-centre/preview/275750,2052
+7,2027-03-11,Thu,20:00,20:00,Y,Huddersfield Giants,Hull FC,The Accu Stadium,275753,https://www.superleague.co.uk/match-centre/preview/275753,2053
+7,2027-03-12,Fri,20:00,20:00,Y,Warrington Wolves,Toulouse Olympique XIII,Halliwell Jones Stadium,275755,https://www.superleague.co.uk/match-centre/preview/275755,2053
+7,2027-03-12,Fri,18:00,19:00,Y,Catalans Dragons,Wakefield Trinity,Stade Gilbert Brutus,275754,https://www.superleague.co.uk/match-centre/preview/275754,2053
+7,2027-03-13,Sat,20:00,20:00,Y,Castleford Tigers,Wigan Warriors,The OneBore Stadium,275759,https://www.superleague.co.uk/match-centre/preview/275759,2053
+7,2027-03-13,Sat,17:30,17:30,Y,London Broncos,Leeds Rhinos,Cherry Red Records Stadium,275757,https://www.superleague.co.uk/match-centre/preview/275757,2053
+7,2027-03-13,Sat,15:00,15:00,Y,St Helens,Bradford Bulls,The BrewDog Stadium,275756,https://www.superleague.co.uk/match-centre/preview/275756,2053
+7,2027-03-14,Sun,15:00,15:00,Y,York RLFC,Hull KR,LNER Community Stadium,275758,https://www.superleague.co.uk/match-centre/preview/275758,2053
+8,2027-03-25,Thu,20:00,20:00,Y,Leigh Leopards,Warrington Wolves,Leigh Sports Village Stadium,275761,https://www.superleague.co.uk/match-centre/preview/275761,2054
+8,2027-03-26,Fri,20:00,20:00,Y,Leeds Rhinos,Bradford Bulls,AMT Headingley Stadium,275764,https://www.superleague.co.uk/match-centre/preview/275764,2054
+8,2027-03-26,Fri,15:00,15:00,Y,Wigan Warriors,St Helens,The Brick Community Stadium,275763,https://www.superleague.co.uk/match-centre/preview/275763,2054
+8,2027-03-26,Fri,12:30,12:30,Y,Hull FC,Hull KR,MKM Stadium,275762,https://www.superleague.co.uk/match-centre/preview/275762,2054
+8,2027-03-27,Sat,20:00,20:00,Y,Wakefield Trinity,Castleford Tigers,The Diy Kitchens Stadium,275765,https://www.superleague.co.uk/match-centre/preview/275765,2054
+8,2027-03-27,Sat,17:30,18:30,Y,Toulouse Olympique XIII,Catalans Dragons,Stade Ernest Wallon,275766,https://www.superleague.co.uk/match-centre/preview/275766,2054
+8,2027-03-28,Sun,15:00,15:00,Y,York RLFC,Huddersfield Giants,LNER Community Stadium,275767,https://www.superleague.co.uk/match-centre/preview/275767,2054
+9,2027-04-01,Thu,20:00,20:00,Y,Bradford Bulls,Castleford Tigers,Bartercard Odsal Stadium,275769,https://www.superleague.co.uk/match-centre/preview/275769,2055
+9,2027-04-02,Fri,20:00,20:00,Y,Leeds Rhinos,Leigh Leopards,AMT Headingley Stadium,275771,https://www.superleague.co.uk/match-centre/preview/275771,2055
+9,2027-04-02,Fri,19:30,19:30,Y,Hull KR,Toulouse Olympique XIII,Sewell Group Craven Park,275770,https://www.superleague.co.uk/match-centre/preview/275770,2055
+9,2027-04-03,Sat,20:00,20:00,Y,Hull FC,Catalans Dragons,MKM Stadium,275774,https://www.superleague.co.uk/match-centre/preview/275774,2055
+9,2027-04-03,Sat,17:30,17:30,Y,St Helens,York RLFC,The BrewDog Stadium,275773,https://www.superleague.co.uk/match-centre/preview/275773,2055
+9,2027-04-03,Sat,15:00,15:00,Y,Huddersfield Giants,Wakefield Trinity,The Accu Stadium,275772,https://www.superleague.co.uk/match-centre/preview/275772,2055
+9,2027-04-04,Sun,15:00,15:00,Y,Warrington Wolves,London Broncos,Halliwell Jones Stadium,275775,https://www.superleague.co.uk/match-centre/preview/275775,2055
+10,2027-04-15,Thu,20:00,20:00,Y,Castleford Tigers,Huddersfield Giants,The OneBore Stadium,275777,https://www.superleague.co.uk/match-centre/preview/275777,2056
+10,2027-04-16,Fri,20:00,20:00,Y,Wigan Warriors,Leeds Rhinos,The Brick Community Stadium,275779,https://www.superleague.co.uk/match-centre/preview/275779,2056
+10,2027-04-16,Fri,18:00,19:00,Y,Toulouse Olympique XIII,Wakefield Trinity,Stade Ernest Wallon,275778,https://www.superleague.co.uk/match-centre/preview/275778,2056
+10,2027-04-17,Sat,20:00,20:00,Y,Leigh Leopards,St Helens,Leigh Sports Village Stadium,275782,https://www.superleague.co.uk/match-centre/preview/275782,2056
+10,2027-04-17,Sat,17:30,18:30,Y,Catalans Dragons,York RLFC,Stade Gilbert Brutus,275781,https://www.superleague.co.uk/match-centre/preview/275781,2056
+10,2027-04-17,Sat,15:00,15:00,Y,London Broncos,Hull FC,Cherry Red Records Stadium,275780,https://www.superleague.co.uk/match-centre/preview/275780,2056
+10,2027-04-18,Sun,15:00,15:00,Y,Bradford Bulls,Warrington Wolves,Bartercard Odsal Stadium,275783,https://www.superleague.co.uk/match-centre/preview/275783,2056
+11,2027-04-22,Thu,20:00,20:00,Y,Leeds Rhinos,Hull KR,AMT Headingley Stadium,275785,https://www.superleague.co.uk/match-centre/preview/275785,2057
+11,2027-04-23,Fri,20:00,20:00,Y,Leigh Leopards,Catalans Dragons,Leigh Sports Village Stadium,275787,https://www.superleague.co.uk/match-centre/preview/275787,2057
+11,2027-04-23,Fri,19:30,19:30,Y,London Broncos,Castleford Tigers,Cherry Red Records Stadium,275786,https://www.superleague.co.uk/match-centre/preview/275786,2057
+11,2027-04-24,Sat,20:00,20:00,Y,Wakefield Trinity,Bradford Bulls,The Diy Kitchens Stadium,275790,https://www.superleague.co.uk/match-centre/preview/275790,2057
+11,2027-04-24,Sat,17:30,17:30,Y,Warrington Wolves,Wigan Warriors,Laya Arena,275789,https://www.superleague.co.uk/match-centre/preview/275789,2057
+11,2027-04-24,Sat,15:00,15:00,Y,York RLFC,Toulouse Olympique XIII,LNER Community Stadium,275788,https://www.superleague.co.uk/match-centre/preview/275788,2057
+11,2027-04-25,Sun,14:00,14:00,Y,St Helens,Hull FC,Laya Arena,275791,https://www.superleague.co.uk/match-centre/preview/275791,2057
+12,2027-05-01,Sat,17:30,17:30,Y,Hull FC,Hull KR,Hill Dickinson Stadium,275796,https://www.superleague.co.uk/match-centre/preview/275796,2058
+12,2027-05-01,Sat,15:00,15:00,Y,Warrington Wolves,Leigh Leopards,Hill Dickinson Stadium,275794,https://www.superleague.co.uk/match-centre/preview/275794,2058
+12,2027-05-01,Sat,12:30,12:30,Y,Bradford Bulls,Huddersfield Giants,Hill Dickinson Stadium,275793,https://www.superleague.co.uk/match-centre/preview/275793,2058
+12,2027-05-01,Sat,TBC,TBC,N,Toulouse Olympique XIII,Catalans Dragons,Hill Dickinson Stadium,275795,https://www.superleague.co.uk/match-centre/preview/275795,2058
+12,2027-05-02,Sun,17:30,17:30,Y,St Helens,Wigan Warriors,Hill Dickinson Stadium,275799,https://www.superleague.co.uk/match-centre/preview/275799,2058
+12,2027-05-02,Sun,15:00,15:00,Y,Leeds Rhinos,Wakefield Trinity,Hill Dickinson Stadium,275798,https://www.superleague.co.uk/match-centre/preview/275798,2058
+12,2027-05-02,Sun,12:30,12:30,Y,Castleford Tigers,York RLFC,Hill Dickinson Stadium,275797,https://www.superleague.co.uk/match-centre/preview/275797,2058
+13,2027-05-13,Thu,20:00,20:00,Y,Wigan Warriors,Leigh Leopards,The Brick Community Stadium,275801,https://www.superleague.co.uk/match-centre/preview/275801,2059
+13,2027-05-14,Fri,20:00,20:00,Y,Wakefield Trinity,Warrington Wolves,The Diy Kitchens Stadium,275803,https://www.superleague.co.uk/match-centre/preview/275803,2059
+13,2027-05-14,Fri,18:30,19:30,Y,Toulouse Olympique XIII,Castleford Tigers,Stade Ernest Wallon,275802,https://www.superleague.co.uk/match-centre/preview/275802,2059
+13,2027-05-15,Sat,20:00,20:00,Y,Hull KR,St Helens,Sewell Group Craven Park,275806,https://www.superleague.co.uk/match-centre/preview/275806,2059
+13,2027-05-15,Sat,17:30,17:30,Y,Huddersfield Giants,London Broncos,Autex Acoustics Arena,275805,https://www.superleague.co.uk/match-centre/preview/275805,2059
+13,2027-05-15,Sat,15:00,15:00,Y,Bradford Bulls,Catalans Dragons,Bartercard Odsal Stadium,275804,https://www.superleague.co.uk/match-centre/preview/275804,2059
+13,2027-05-16,Sun,15:00,15:00,Y,York RLFC,Hull FC,LNER Community Stadium,275807,https://www.superleague.co.uk/match-centre/preview/275807,2059
+14,2027-05-20,Thu,20:00,20:00,Y,Warrington Wolves,Huddersfield Giants,Halliwell Jones Stadium,275809,https://www.superleague.co.uk/match-centre/preview/275809,2060
+14,2027-05-21,Fri,20:00,20:00,Y,St Helens,Leeds Rhinos,The BrewDog Stadium,275811,https://www.superleague.co.uk/match-centre/preview/275811,2060
+14,2027-05-21,Fri,19:30,19:30,Y,Leigh Leopards,Bradford Bulls,Leigh Sports Village Stadium,275810,https://www.superleague.co.uk/match-centre/preview/275810,2060
+14,2027-05-22,Sat,20:00,21:00,Y,Catalans Dragons,Wigan Warriors,Stade Gilbert Brutus,275814,https://www.superleague.co.uk/match-centre/preview/275814,2060
+14,2027-05-22,Sat,17:30,17:30,Y,London Broncos,Hull KR,Cherry Red Records Stadium,275813,https://www.superleague.co.uk/match-centre/preview/275813,2060
+14,2027-05-22,Sat,15:00,15:00,Y,Hull FC,Toulouse Olympique XIII,MKM Stadium,275812,https://www.superleague.co.uk/match-centre/preview/275812,2060
+14,2027-05-23,Sun,15:00,15:00,Y,York RLFC,Wakefield Trinity,LNER Community Stadium,275815,https://www.superleague.co.uk/match-centre/preview/275815,2060
+15,2027-05-28,Fri,20:00,20:00,Y,Wakefield Trinity,Wigan Warriors,The Diy Kitchens Stadium,275819,https://www.superleague.co.uk/match-centre/preview/275819,2061
+15,2027-05-28,Fri,18:30,19:30,Y,Toulouse Olympique XIII,Warrington Wolves,Stade Ernest Wallon,275818,https://www.superleague.co.uk/match-centre/preview/275818,2061
+15,2027-05-29,Sat,20:00,20:00,Y,Castleford Tigers,Leigh Leopards,The OneBore Stadium,275822,https://www.superleague.co.uk/match-centre/preview/275822,2061
+15,2027-05-29,Sat,17:30,17:30,Y,Leeds Rhinos,London Broncos,AMT Headingley Stadium,275821,https://www.superleague.co.uk/match-centre/preview/275821,2061
+15,2027-05-29,Sat,15:00,15:00,Y,Huddersfield Giants,Catalans Dragons,Autex Acoustics Arena,275820,https://www.superleague.co.uk/match-centre/preview/275820,2061
+15,2027-05-29,Sat,TBC,TBC,N,Hull FC,Bradford Bulls,MKM Stadium,275817,https://www.superleague.co.uk/match-centre/preview/275817,2061
+15,2027-05-30,Sun,15:00,15:00,Y,Hull KR,York RLFC,Sewell Group Craven Park,275823,https://www.superleague.co.uk/match-centre/preview/275823,2061
+16,2027-06-11,Fri,18:00,19:00,Y,Toulouse Olympique XIII,London Broncos,Stade Ernest Wallon,275826,https://www.superleague.co.uk/match-centre/preview/275826,2062
+16,2027-06-12,Sat,17:30,18:30,Y,Catalans Dragons,Hull FC,Stade Gilbert Brutus,275829,https://www.superleague.co.uk/match-centre/preview/275829,2062
+16,2027-06-13,Sun,TBC,TBC,N,Warrington Wolves,York RLFC,Halliwell Jones Stadium,275831,https://www.superleague.co.uk/match-centre/preview/275831,2062
+16,2027-06-13,Sun,TBC,TBC,N,Huddersfield Giants,St Helens,Autex Acoustics Arena,275830,https://www.superleague.co.uk/match-centre/preview/275830,2062
+16,2027-06-13,Sun,TBC,TBC,N,Castleford Tigers,Leeds Rhinos,The OneBore Stadium,275828,https://www.superleague.co.uk/match-centre/preview/275828,2062
+16,2027-06-13,Sun,TBC,TBC,N,Bradford Bulls,Wigan Warriors,Bartercard Odsal Stadium,275827,https://www.superleague.co.uk/match-centre/preview/275827,2062
+16,2027-06-13,Sun,TBC,TBC,N,Hull KR,Wakefield Trinity,Sewell Group Craven Park,275825,https://www.superleague.co.uk/match-centre/preview/275825,2062
+17,2027-06-18,Fri,18:00,19:00,Y,Toulouse Olympique XIII,St Helens,Stade Ernest Wallon,275833,https://www.superleague.co.uk/match-centre/preview/275833,2063
+17,2027-06-19,Sat,17:30,18:30,Y,Catalans Dragons,Leigh Leopards,Stade Gilbert Brutus,275834,https://www.superleague.co.uk/match-centre/preview/275834,2063
+17,2027-06-20,Sun,TBC,TBC,N,Warrington Wolves,Leeds Rhinos,Halliwell Jones Stadium,275839,https://www.superleague.co.uk/match-centre/preview/275839,2063
+17,2027-06-20,Sun,TBC,TBC,N,Wakefield Trinity,Hull FC,The Diy Kitchens Stadium,275838,https://www.superleague.co.uk/match-centre/preview/275838,2063
+17,2027-06-20,Sun,TBC,TBC,N,Huddersfield Giants,Wigan Warriors,Autex Acoustics Arena,275837,https://www.superleague.co.uk/match-centre/preview/275837,2063
+17,2027-06-20,Sun,TBC,TBC,N,Hull KR,Castleford Tigers,Sewell Group Craven Park,275836,https://www.superleague.co.uk/match-centre/preview/275836,2063
+17,2027-06-20,Sun,TBC,TBC,N,Bradford Bulls,London Broncos,Bartercard Odsal Stadium,275835,https://www.superleague.co.uk/match-centre/preview/275835,2063
+18,2027-06-26,Sat,17:30,18:30,Y,Catalans Dragons,London Broncos,Stade Gilbert Brutus,275843,https://www.superleague.co.uk/match-centre/preview/275843,2064
+18,2027-06-26,Sat,TBC,TBC,N,York RLFC,Leeds Rhinos,LNER Community Stadium,275847,https://www.superleague.co.uk/match-centre/preview/275847,2064
+18,2027-06-26,Sat,TBC,TBC,N,Warrington Wolves,Hull FC,Halliwell Jones Stadium,275846,https://www.superleague.co.uk/match-centre/preview/275846,2064
+18,2027-06-26,Sat,TBC,TBC,N,Wakefield Trinity,Leigh Leopards,The Diy Kitchens Stadium,275845,https://www.superleague.co.uk/match-centre/preview/275845,2064
+18,2027-06-26,Sat,TBC,TBC,N,Huddersfield Giants,Hull KR,Autex Acoustics Arena,275844,https://www.superleague.co.uk/match-centre/preview/275844,2064
+18,2027-06-26,Sat,TBC,TBC,N,Castleford Tigers,St Helens,The OneBore Stadium,275842,https://www.superleague.co.uk/match-centre/preview/275842,2064
+18,2027-06-26,Sat,TBC,TBC,N,Bradford Bulls,Toulouse Olympique XIII,Bartercard Odsal Stadium,275841,https://www.superleague.co.uk/match-centre/preview/275841,2064
+19,2027-07-02,Fri,18:00,19:00,Y,Toulouse Olympique XIII,Huddersfield Giants,Stade Ernest Wallon,275849,https://www.superleague.co.uk/match-centre/preview/275849,2065
+19,2027-07-03,Sat,17:30,18:30,Y,Catalans Dragons,Warrington Wolves,Stade Gilbert Brutus,275851,https://www.superleague.co.uk/match-centre/preview/275851,2065
+19,2027-07-03,Sat,TBC,TBC,N,York RLFC,Wigan Warriors,LNER Community Stadium,275855,https://www.superleague.co.uk/match-centre/preview/275855,2065
+19,2027-07-03,Sat,TBC,TBC,N,Wakefield Trinity,London Broncos,The Diy Kitchens Stadium,275854,https://www.superleague.co.uk/match-centre/preview/275854,2065
+19,2027-07-03,Sat,TBC,TBC,N,St Helens,Leigh Leopards,The BrewDog Stadium,275853,https://www.superleague.co.uk/match-centre/preview/275853,2065
+19,2027-07-03,Sat,TBC,TBC,N,Hull KR,Leeds Rhinos,Sewell Group Craven Park,275852,https://www.superleague.co.uk/match-centre/preview/275852,2065
+19,2027-07-03,Sat,TBC,TBC,N,Castleford Tigers,Bradford Bulls,The OneBore Stadium,275850,https://www.superleague.co.uk/match-centre/preview/275850,2065
+20,2027-07-10,Sat,TBC,TBC,N,St Helens,Warrington Wolves,The BrewDog Stadium,275863,https://www.superleague.co.uk/match-centre/preview/275863,2066
+20,2027-07-10,Sat,TBC,TBC,N,London Broncos,York RLFC,Cherry Red Records Stadium,275862,https://www.superleague.co.uk/match-centre/preview/275862,2066
+20,2027-07-10,Sat,TBC,TBC,N,Leigh Leopards,Leeds Rhinos,Leigh Sports Village Stadium,275861,https://www.superleague.co.uk/match-centre/preview/275861,2066
+20,2027-07-10,Sat,TBC,TBC,N,Hull FC,Huddersfield Giants,MKM Stadium,275860,https://www.superleague.co.uk/match-centre/preview/275860,2066
+20,2027-07-10,Sat,TBC,TBC,N,Bradford Bulls,Wakefield Trinity,Bartercard Odsal Stadium,275859,https://www.superleague.co.uk/match-centre/preview/275859,2066
+20,2027-07-10,Sat,TBC,TBC,N,Wigan Warriors,Castleford Tigers,The Brick Community Stadium,275858,https://www.superleague.co.uk/match-centre/preview/275858,2066
+20,2027-07-10,Sat,TBC,TBC,N,Hull KR,Catalans Dragons,Sewell Group Craven Park,275857,https://www.superleague.co.uk/match-centre/preview/275857,2066
+21,2027-07-17,Sat,TBC,TBC,N,Warrington Wolves,Bradford Bulls,Halliwell Jones Stadium,275869,https://www.superleague.co.uk/match-centre/preview/275869,2067
+21,2027-07-17,Sat,TBC,TBC,N,Leeds Rhinos,Wakefield Trinity,AMT Headingley Stadium,275868,https://www.superleague.co.uk/match-centre/preview/275868,2067
+21,2027-07-17,Sat,TBC,TBC,N,Huddersfield Giants,Castleford Tigers,Autex Acoustics Arena,275867,https://www.superleague.co.uk/match-centre/preview/275867,2067
+21,2027-07-17,Sat,TBC,TBC,N,Hull FC,St Helens,MKM Stadium,275866,https://www.superleague.co.uk/match-centre/preview/275866,2067
+21,2027-07-17,Sat,TBC,TBC,N,London Broncos,Leigh Leopards,Cherry Red Records Stadium,275865,https://www.superleague.co.uk/match-centre/preview/275865,2067
+21,2027-07-18,Sun,TBC,TBC,N,York RLFC,Catalans Dragons,LNER Community Stadium,275871,https://www.superleague.co.uk/match-centre/preview/275871,2067
+21,2027-07-18,Sun,TBC,TBC,N,Wigan Warriors,Toulouse Olympique XIII,The Brick Community Stadium,275870,https://www.superleague.co.uk/match-centre/preview/275870,2067
+22,2027-07-23,Fri,17:30,18:30,Y,Catalans Dragons,Bradford Bulls,Stade Gilbert Brutus,275876,https://www.superleague.co.uk/match-centre/preview/275876,2068
+22,2027-07-24,Sat,17:30,18:30,Y,Toulouse Olympique XIII,Hull FC,Stade Ernest Wallon,275873,https://www.superleague.co.uk/match-centre/preview/275873,2068
+22,2027-07-25,Sun,TBC,TBC,N,York RLFC,Leigh Leopards,LNER Community Stadium,275879,https://www.superleague.co.uk/match-centre/preview/275879,2068
+22,2027-07-25,Sun,TBC,TBC,N,Wigan Warriors,Warrington Wolves,The Brick Community Stadium,275878,https://www.superleague.co.uk/match-centre/preview/275878,2068
+22,2027-07-25,Sun,TBC,TBC,N,Huddersfield Giants,Leeds Rhinos,Autex Acoustics Arena,275877,https://www.superleague.co.uk/match-centre/preview/275877,2068
+22,2027-07-25,Sun,TBC,TBC,N,St Helens,Hull KR,The BrewDog Stadium,275875,https://www.superleague.co.uk/match-centre/preview/275875,2068
+22,2027-07-25,Sun,TBC,TBC,N,Castleford Tigers,London Broncos,The OneBore Stadium,275874,https://www.superleague.co.uk/match-centre/preview/275874,2068
+23,2027-07-31,Sat,TBC,TBC,N,Leigh Leopards,Hull KR,Leigh Sports Village Stadium,275887,https://www.superleague.co.uk/match-centre/preview/275887,2069
+23,2027-07-31,Sat,TBC,TBC,N,York RLFC,Castleford Tigers,LNER Community Stadium,275886,https://www.superleague.co.uk/match-centre/preview/275886,2069
+23,2027-07-31,Sat,TBC,TBC,N,Bradford Bulls,Huddersfield Giants,Bartercard Odsal Stadium,275885,https://www.superleague.co.uk/match-centre/preview/275885,2069
+23,2027-07-31,Sat,TBC,TBC,N,Wakefield Trinity,Catalans Dragons,The Diy Kitchens Stadium,275884,https://www.superleague.co.uk/match-centre/preview/275884,2069
+23,2027-07-31,Sat,TBC,TBC,N,Hull FC,Wigan Warriors,MKM Stadium,275883,https://www.superleague.co.uk/match-centre/preview/275883,2069
+23,2027-07-31,Sat,TBC,TBC,N,London Broncos,Warrington Wolves,Cherry Red Records Stadium,275882,https://www.superleague.co.uk/match-centre/preview/275882,2069
+23,2027-07-31,Sat,TBC,TBC,N,Leeds Rhinos,Toulouse Olympique XIII,AMT Headingley Stadium,275881,https://www.superleague.co.uk/match-centre/preview/275881,2069
+24,2027-08-07,Sat,17:30,18:30,Y,Catalans Dragons,Toulouse Olympique XIII,Stade Gilbert Brutus,275891,https://www.superleague.co.uk/match-centre/preview/275891,2070
+24,2027-08-07,Sat,TBC,TBC,N,Warrington Wolves,Leigh Leopards,Halliwell Jones Stadium,275895,https://www.superleague.co.uk/match-centre/preview/275895,2070
+24,2027-08-07,Sat,TBC,TBC,N,St Helens,Wigan Warriors,The BrewDog Stadium,275894,https://www.superleague.co.uk/match-centre/preview/275894,2070
+24,2027-08-07,Sat,TBC,TBC,N,Huddersfield Giants,York RLFC,Autex Acoustics Arena,275893,https://www.superleague.co.uk/match-centre/preview/275893,2070
+24,2027-08-07,Sat,TBC,TBC,N,Hull KR,Hull FC,Sewell Group Craven Park,275892,https://www.superleague.co.uk/match-centre/preview/275892,2070
+24,2027-08-07,Sat,TBC,TBC,N,Castleford Tigers,Wakefield Trinity,The OneBore Stadium,275890,https://www.superleague.co.uk/match-centre/preview/275890,2070
+24,2027-08-07,Sat,TBC,TBC,N,Bradford Bulls,Leeds Rhinos,Bartercard Odsal Stadium,275889,https://www.superleague.co.uk/match-centre/preview/275889,2070
+25,2027-08-14,Sat,17:30,18:30,Y,Toulouse Olympique XIII,Hull KR,Stade Ernest Wallon,275902,https://www.superleague.co.uk/match-centre/preview/275902,2071
+25,2027-08-14,Sat,TBC,TBC,N,Wakefield Trinity,St Helens,The Diy Kitchens Stadium,275903,https://www.superleague.co.uk/match-centre/preview/275903,2071
+25,2027-08-14,Sat,TBC,TBC,N,London Broncos,Bradford Bulls,Cherry Red Records Stadium,275901,https://www.superleague.co.uk/match-centre/preview/275901,2071
+25,2027-08-14,Sat,TBC,TBC,N,Leeds Rhinos,Castleford Tigers,AMT Headingley Stadium,275900,https://www.superleague.co.uk/match-centre/preview/275900,2071
+25,2027-08-14,Sat,TBC,TBC,N,Hull FC,York RLFC,MKM Stadium,275899,https://www.superleague.co.uk/match-centre/preview/275899,2071
+25,2027-08-14,Sat,TBC,TBC,N,Wigan Warriors,Catalans Dragons,The Brick Community Stadium,275898,https://www.superleague.co.uk/match-centre/preview/275898,2071
+25,2027-08-14,Sat,TBC,TBC,N,Leigh Leopards,Huddersfield Giants,Leigh Sports Village Stadium,275897,https://www.superleague.co.uk/match-centre/preview/275897,2071
+26,2027-08-21,Sat,17:30,18:30,Y,Toulouse Olympique XIII,Leigh Leopards,Stade Ernest Wallon,275909,https://www.superleague.co.uk/match-centre/preview/275909,2072
+26,2027-08-21,Sat,TBC,TBC,N,York RLFC,Bradford Bulls,LNER Community Stadium,275911,https://www.superleague.co.uk/match-centre/preview/275911,2072
+26,2027-08-21,Sat,TBC,TBC,N,Warrington Wolves,Wakefield Trinity,Halliwell Jones Stadium,275910,https://www.superleague.co.uk/match-centre/preview/275910,2072
+26,2027-08-21,Sat,TBC,TBC,N,Leeds Rhinos,Wigan Warriors,AMT Headingley Stadium,275908,https://www.superleague.co.uk/match-centre/preview/275908,2072
+26,2027-08-21,Sat,TBC,TBC,N,Castleford Tigers,Hull FC,The OneBore Stadium,275907,https://www.superleague.co.uk/match-centre/preview/275907,2072
+26,2027-08-21,Sat,TBC,TBC,N,St Helens,Huddersfield Giants,The BrewDog Stadium,275906,https://www.superleague.co.uk/match-centre/preview/275906,2072
+26,2027-08-21,Sat,TBC,TBC,N,Hull KR,London Broncos,Sewell Group Craven Park,275905,https://www.superleague.co.uk/match-centre/preview/275905,2072
+27,2027-08-28,Sat,TBC,TBC,N,Castleford Tigers,Catalans Dragons,The OneBore Stadium,275915,https://www.superleague.co.uk/match-centre/preview/275915,2073
+27,2027-08-28,Sat,TBC,TBC,N,Wigan Warriors,York RLFC,The Brick Community Stadium,275919,https://www.superleague.co.uk/match-centre/preview/275919,2073
+27,2027-08-28,Sat,TBC,TBC,N,Wakefield Trinity,Toulouse Olympique XIII,The Diy Kitchens Stadium,275918,https://www.superleague.co.uk/match-centre/preview/275918,2073
+27,2027-08-28,Sat,TBC,TBC,N,St Helens,London Broncos,The BrewDog Stadium,275917,https://www.superleague.co.uk/match-centre/preview/275917,2073
+27,2027-08-28,Sat,TBC,TBC,N,Hull FC,Leigh Leopards,MKM Stadium,275916,https://www.superleague.co.uk/match-centre/preview/275916,2073
+27,2027-08-28,Sat,TBC,TBC,N,Bradford Bulls,Hull KR,Bartercard Odsal Stadium,275914,https://www.superleague.co.uk/match-centre/preview/275914,2073
+27,2027-08-28,Sat,TBC,TBC,N,Huddersfield Giants,Warrington Wolves,Autex Acoustics Arena,275913,https://www.superleague.co.uk/match-centre/preview/275913,2073
+28,2027-09-03,Fri,18:00,19:00,Y,Toulouse Olympique XIII,Bradford Bulls,Stade Ernest Wallon,275922,https://www.superleague.co.uk/match-centre/preview/275922,2074
+28,2027-09-04,Sat,17:30,18:30,Y,Catalans Dragons,Hull KR,Stade Gilbert Brutus,275923,https://www.superleague.co.uk/match-centre/preview/275923,2074
+28,2027-09-04,Sat,TBC,TBC,N,Wigan Warriors,Huddersfield Giants,The Brick Community Stadium,275927,https://www.superleague.co.uk/match-centre/preview/275927,2074
+28,2027-09-04,Sat,TBC,TBC,N,London Broncos,Wakefield Trinity,Cherry Red Records Stadium,275926,https://www.superleague.co.uk/match-centre/preview/275926,2074
+28,2027-09-04,Sat,TBC,TBC,N,Leigh Leopards,Castleford Tigers,Leigh Sports Village Stadium,275925,https://www.superleague.co.uk/match-centre/preview/275925,2074
+28,2027-09-04,Sat,TBC,TBC,N,Hull FC,Leeds Rhinos,MKM Stadium,275924,https://www.superleague.co.uk/match-centre/preview/275924,2074
+28,2027-09-04,Sat,TBC,TBC,N,Warrington Wolves,St Helens,Halliwell Jones Stadium,275921,https://www.superleague.co.uk/match-centre/preview/275921,2074
+29,2027-09-12,Sun,TBC,TBC,N,Castleford Tigers,York RLFC,The OneBore Stadium,275935,https://www.superleague.co.uk/match-centre/preview/275935,2075
+29,2027-09-12,Sun,TBC,TBC,N,St Helens,Toulouse Olympique XIII,The BrewDog Stadium,275934,https://www.superleague.co.uk/match-centre/preview/275934,2075
+29,2027-09-12,Sun,TBC,TBC,N,London Broncos,Huddersfield Giants,Cherry Red Records Stadium,275933,https://www.superleague.co.uk/match-centre/preview/275933,2075
+29,2027-09-12,Sun,TBC,TBC,N,Leeds Rhinos,Catalans Dragons,AMT Headingley Stadium,275932,https://www.superleague.co.uk/match-centre/preview/275932,2075
+29,2027-09-12,Sun,TBC,TBC,N,Hull KR,Wigan Warriors,Sewell Group Craven Park,275931,https://www.superleague.co.uk/match-centre/preview/275931,2075
+29,2027-09-12,Sun,TBC,TBC,N,Leigh Leopards,Wakefield Trinity,Leigh Sports Village Stadium,275930,https://www.superleague.co.uk/match-centre/preview/275930,2075
+29,2027-09-12,Sun,TBC,TBC,N,Hull FC,Warrington Wolves,MKM Stadium,275929,https://www.superleague.co.uk/match-centre/preview/275929,2075
