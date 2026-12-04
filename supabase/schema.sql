@@ -301,8 +301,5 @@ grant execute on function
 to anon;
 
 -- ---------------------------------------------------------------- first admin
--- Run this ONCE yourself in the SQL editor, with your own name and PIN
--- (do not save your real PIN in this file):
---
---   insert into players (name, pin_hash, is_admin)
---   values ('Daniel', crypt('1234', gen_salt('bf')), true);
+-- The first person to open the site sets themselves up as admin
+-- (see supabase/first_admin.sql, which also needs running).

@@ -39,6 +39,16 @@
       <p class="muted">Your PIN is set by the league admin.</p>
     </section>
 
+    <section id="view-setup" class="card narrow" hidden>
+      <h2>Set up the league</h2>
+      <p>You are the first person here, so you will be the admin. Choose your name and a 4-digit PIN you will remember.</p>
+      <form id="setup-form">
+        <label>Your name <input id="setup-name" autocomplete="username" required></label>
+        <label>Choose a PIN <input id="setup-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required></label>
+        <button type="submit">Create admin login</button>
+      </form>
+    </section>
+
     <section id="view-teamname" class="card narrow" hidden>
       <h2>Choose your team name</h2>
       <p>This is what everyone sees in the table. You can only set it once, and it locks at the first kick-off of round 1.</p>

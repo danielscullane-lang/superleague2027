@@ -77,7 +77,7 @@ async function rpc(fn, args = {}) {
 // ------------------------------------------------------------ views
 
 function show(view) {
-  for (const v of ["login", "teamname", "predictions", "table", "admin"]) {
+  for (const v of ["login", "setup", "teamname", "predictions", "table", "admin"]) {
     $(`view-${v}`).hidden = v !== view;
   }
   document.querySelectorAll("#nav [data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
@@ -87,7 +87,14 @@ function show(view) {
 }
 
 async function start() {
-  if (!state.token) return show("login");
+  if (!state.token) {
+    try {
+      if (await rpc("setup_needed")) return show("setup");
+    } catch (e) {
+      toast(e.message, true);
+    }
+    return show("login");
+  }
   try {
     state.me = await rpc("get_me", { p_token: state.token });
   } catch (e) {
@@ -329,6 +336,20 @@ $("login-form").addEventListener("submit", async (e) => {
     state.token = res.token;
     localStorage.setItem("slp_token", res.token);
     $("login-pin").value = "";
+    start();
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+$("setup-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const res = await rpc("claim_admin", { p_name: $("setup-name").value, p_pin: $("setup-pin").value });
+    if (res.error) return toast(res.error, true);
+    state.token = res.token;
+    localStorage.setItem("slp_token", res.token);
+    toast("Admin login created");
     start();
   } catch (err) {
     toast(err.message, true);
