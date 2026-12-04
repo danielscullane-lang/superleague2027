@@ -36,8 +36,16 @@
       <h2>Log in</h2>
       <form id="login-form">
         <label>First name <input id="login-name" autocomplete="username" required></label>
-        <label>PIN <input id="login-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required></label>
-        <button type="submit">Log in</button>
+        <input id="login-pin" type="hidden">
+        <div class="pin-label">PIN</div>
+        <div class="pin-dots" id="pin-dots" aria-live="polite"><span></span><span></span><span></span><span></span></div>
+        <div class="keypad light" id="login-keypad">
+          <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+          <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+          <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+          <button type="button" data-k="clear" class="k-fn">Clear</button><button type="button" data-k="0">0</button><button type="button" data-k="back" class="k-fn" aria-label="Delete">&#9003;</button>
+        </div>
+        <button type="submit" class="save login-go" id="login-go" disabled>Log in</button>
       </form>
       <p class="muted">Your PIN is set by the league admin.</p>
     </section>

@@ -581,16 +581,51 @@ $("player-form").addEventListener("submit", async (e) => {
 
 // ------------------------------------------------------------ login and team name
 
+// PIN pad on the login page. Logs in by itself once 4 digits are in.
+function paintPin() {
+  const n = $("login-pin").value.length;
+  [...$("pin-dots").children].forEach((d, i) => d.classList.toggle("on", i < n));
+  $("login-go").disabled = n !== 4;
+}
+function pinKey(k) {
+  const pin = $("login-pin");
+  if (k === "clear") pin.value = "";
+  else if (k === "back") pin.value = pin.value.slice(0, -1);
+  else if (pin.value.length < 4) pin.value += k;
+  paintPin();
+  if (pin.value.length === 4 && $("login-name").value.trim()) $("login-form").requestSubmit();
+}
+$("login-keypad").addEventListener("click", (e) => {
+  const k = e.target.closest("button")?.dataset.k;
+  if (k) pinKey(k);
+});
+document.addEventListener("keydown", (e) => {
+  if ($("view-login").hidden || !$("wizard").hidden || e.target === $("login-name")) return;
+  if (/^[0-9]$/.test(e.key)) pinKey(e.key);
+  else if (e.key === "Backspace") pinKey("back");
+});
+
 $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
+  if ($("login-pin").value.length !== 4) return toast("Enter your 4-digit PIN", true);
   try {
     const res = await rpc("login", { p_name: $("login-name").value, p_pin: $("login-pin").value });
-    if (res.error) return toast(res.error, true);
+    if (res.error) {
+      $("login-pin").value = "";
+      paintPin();
+      $("pin-dots").classList.remove("shake");
+      void $("pin-dots").offsetWidth;
+      $("pin-dots").classList.add("shake");
+      return toast(res.error, true);
+    }
     state.token = res.token;
     localStorage.setItem("slp_token", res.token);
     $("login-pin").value = "";
+    paintPin();
     start();
   } catch (err) {
+    $("login-pin").value = "";
+    paintPin();
     toast(err.message, true);
   }
 });
