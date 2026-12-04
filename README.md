@@ -41,12 +41,7 @@ Table order: total points, then exact scores, then correct winners.
 2. In Supabase, open **SQL Editor**, paste in the whole of
    `supabase/schema.sql` and run it. Then do the same with
    `supabase/seed_fixtures.sql`.
-3. **Create your admin login** in the SQL editor, using your own name and PIN
-   (type it there, do not save it in any file):
-   ```sql
-   insert into players (name, pin_hash, is_admin)
-   values ('Daniel', crypt('your-4-digit-pin', gen_salt('bf')), true);
-   ```
+3. **Create your admin login:** run `supabase/first_admin.sql` too, then open the site. The first person to visit chooses their name and PIN and becomes admin.
 4. In Supabase go to **Project Settings > API** and copy the **Project URL**
    and the **anon public** key into `config.js`. The anon key is meant to be
    public. Never use the `service_role` key here.

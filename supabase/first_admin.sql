@@ -2,12 +2,12 @@
 -- name and PIN and become admin. Once an admin exists these do nothing.
 
 create or replace function setup_needed()
-returns boolean language sql security definer set search_path = public as $$
+returns boolean language sql security definer set search_path = public, extensions as $$
   select not exists (select 1 from players where is_admin);
 $$;
 
 create or replace function claim_admin(p_name text, p_pin text)
-returns json language plpgsql security definer set search_path = public as $$
+returns json language plpgsql security definer set search_path = public, extensions as $$
 declare t uuid; pid bigint;
 begin
   perform pg_advisory_xact_lock(42);

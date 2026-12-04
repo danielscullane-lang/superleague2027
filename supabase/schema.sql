@@ -89,7 +89,7 @@ $$;
 -- ---------------------------------------------------------------- helpers
 
 create or replace function _player_from_token(p_token uuid)
-returns players language plpgsql security definer set search_path = public as $$
+returns players language plpgsql security definer set search_path = public, extensions as $$
 declare p players;
 begin
   select pl.* into p
@@ -102,7 +102,7 @@ begin
 end $$;
 
 create or replace function _require_admin(p_token uuid)
-returns players language plpgsql security definer set search_path = public as $$
+returns players language plpgsql security definer set search_path = public, extensions as $$
 declare p players;
 begin
   p := _player_from_token(p_token);
@@ -116,7 +116,7 @@ end $$;
 -- account for 15 minutes, which stops anyone working through all 10,000 PINs.
 -- (Errors are returned rather than raised so the failed-attempt count is kept.)
 create or replace function login(p_name text, p_pin text)
-returns json language plpgsql security definer set search_path = public as $$
+returns json language plpgsql security definer set search_path = public, extensions as $$
 declare p players; t uuid;
 begin
   select * into p from players where lower(name) = lower(trim(p_name));
@@ -142,12 +142,12 @@ begin
 end $$;
 
 create or replace function logout(p_token uuid)
-returns void language sql security definer set search_path = public as $$
+returns void language sql security definer set search_path = public, extensions as $$
   delete from sessions where token = p_token;
 $$;
 
 create or replace function get_me(p_token uuid)
-returns json language plpgsql security definer set search_path = public as $$
+returns json language plpgsql security definer set search_path = public, extensions as $$
 declare p players; first_kickoff timestamptz;
 begin
   p := _player_from_token(p_token);
@@ -162,7 +162,7 @@ end $$;
 
 -- Team name: chosen once, before the first kick-off of round 1, then fixed.
 create or replace function set_team_name(p_token uuid, p_team_name text)
-returns void language plpgsql security definer set search_path = public as $$
+returns void language plpgsql security definer set search_path = public, extensions as $$
 declare p players; first_kickoff timestamptz;
 begin
   p := _player_from_token(p_token);
@@ -183,7 +183,7 @@ end $$;
 
 -- All fixtures, with the caller's own prediction and points only.
 create or replace function get_my_fixtures(p_token uuid)
-returns json language plpgsql security definer set search_path = public as $$
+returns json language plpgsql security definer set search_path = public, extensions as $$
 declare p players;
 begin
   p := _player_from_token(p_token);
@@ -204,7 +204,7 @@ end $$;
 
 create or replace function save_prediction(p_token uuid, p_fixture_id bigint,
                                            p_home int, p_away int)
-returns void language plpgsql security definer set search_path = public as $$
+returns void language plpgsql security definer set search_path = public, extensions as $$
 declare p players; f fixtures;
 begin
   p := _player_from_token(p_token);
@@ -225,7 +225,7 @@ end $$;
 -- ---------------------------------------------------------------- table
 
 create or replace function get_table(p_token uuid)
-returns json language plpgsql security definer set search_path = public as $$
+returns json language plpgsql security definer set search_path = public, extensions as $$
 begin
   perform _player_from_token(p_token);
   return coalesce((
@@ -254,7 +254,7 @@ end $$;
 
 create or replace function admin_set_result(p_token uuid, p_fixture_id bigint,
                                             p_home int, p_away int)
-returns void language plpgsql security definer set search_path = public as $$
+returns void language plpgsql security definer set search_path = public, extensions as $$
 begin
   perform _require_admin(p_token);
   if (p_home is null) <> (p_away is null) then raise exception 'Enter both scores'; end if;
@@ -264,14 +264,14 @@ end $$;
 
 create or replace function admin_set_kickoff(p_token uuid, p_fixture_id bigint,
                                              p_kickoff timestamptz)
-returns void language plpgsql security definer set search_path = public as $$
+returns void language plpgsql security definer set search_path = public, extensions as $$
 begin
   perform _require_admin(p_token);
   update fixtures set kickoff = p_kickoff, time_confirmed = true where id = p_fixture_id;
 end $$;
 
 create or replace function admin_list_players(p_token uuid)
-returns json language plpgsql security definer set search_path = public as $$
+returns json language plpgsql security definer set search_path = public, extensions as $$
 begin
   perform _require_admin(p_token);
   return coalesce((select json_agg(json_build_object(
@@ -281,7 +281,7 @@ end $$;
 
 -- Adds a player, or resets an existing player's PIN.
 create or replace function admin_upsert_player(p_token uuid, p_name text, p_pin text)
-returns void language plpgsql security definer set search_path = public as $$
+returns void language plpgsql security definer set search_path = public, extensions as $$
 begin
   perform _require_admin(p_token);
   if p_pin !~ '^[0-9]{4}$' then raise exception 'PIN must be 4 digits'; end if;
