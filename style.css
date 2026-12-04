@@ -29,7 +29,7 @@ button, input, select { font: inherit; }
     radial-gradient(ellipse at 50% 0%, #2c2c7a 0%, var(--navy) 70%);
   overflow: hidden;
 }
-.brand-logo { width: min(560px, 92vw); height: auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45)); }
+.brand-logo { width: auto; height: auto; max-width: min(560px, 92vw); max-height: 340px; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45)); }
 .brand-text { margin-top: 10px; }
 .brand-kicker { color: var(--accent); font-weight: 700; letter-spacing: .04em; font-size: .85rem; text-transform: uppercase; }
 .brand h1 { margin: 2px 0 0; font-size: 1.25rem; }
@@ -143,7 +143,7 @@ button.link { background: none; color: var(--navy); text-decoration: underline; 
 
 .league-board { border-radius: 14px; overflow: hidden; background: var(--navy); box-shadow: 0 12px 30px rgba(18,18,58,.28); }
 .board-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: #fff; background: repeating-linear-gradient(115deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px), linear-gradient(100deg, var(--navy) 0%, var(--navy-3) 100%); border-bottom: 4px solid var(--accent); }
-.board-logo { width: 96px; height: auto; flex: none; }
+.board-logo { width: auto; height: 64px; max-width: 110px; flex: none; }
 .board-kicker { color: var(--accent); font-weight: 700; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
 .board-title { font-weight: 900; font-style: italic; font-size: 1.2rem; text-transform: uppercase; }
 .board-games { margin-left: auto; text-align: right; line-height: 1.1; }
@@ -193,7 +193,8 @@ form.inline input { padding: 8px; border: 1px solid #c9ccd8; border-radius: 6px;
   .middle { min-width: 0; }
   .pred input { width: 50px; height: 50px; font-size: 1.3rem; }
   .fixture .venue { display: none; }
-  .board-logo { width: 70px; }
+  .board-logo { height: 50px; }
+  .brand-logo { max-height: 240px; }
   .board-title { font-size: 1rem; }
   th .full { display: none; }
   th .short { display: inline; }

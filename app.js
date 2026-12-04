@@ -183,7 +183,7 @@ function renderFixtures() {
   const open = list.filter((f) => !f.locked).length;
   const first = list[0];
   let lockLine = "";
-  if (first) {
+  if (first && first.round_lock_at) {
     const lockAt = new Date(first.round_lock_at);
     const reopened = first.reopened_until ? new Date(first.reopened_until) : null;
     if (reopened) lockLine = `<div class="lock-line reopened">Reopened by the admin until ${ukDayTime.format(reopened)}</div>`;
@@ -451,6 +451,8 @@ async function loadAdmin() {
       adminRound = awaiting ? awaiting.round : defaultRound(fixtures);
     }
     fillRoundSelect($("admin-round"), roundsOf(fixtures), adminRound);
+    // Hide the reopen panel until the database has the round-lock update.
+    $("reopen-form").closest(".card").hidden = !fixtures.length || !("round_lock_at" in fixtures[0]);
     const lockedRounds = roundsOf(fixtures).filter((r) => fixtures.some((f) => f.round === r && Date.now() >= new Date(f.round_lock_at)));
     fillRoundSelect($("reopen-round"), lockedRounds.length ? lockedRounds : roundsOf(fixtures), lockedRounds[lockedRounds.length - 1]);
     renderAdminFixtures();
