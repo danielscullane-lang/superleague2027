@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>UCAN with UCLAN Super League Predictions Table 2027</title>
+  <link rel="icon" href="assets/brand-logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="brand">
+    <img src="assets/brand-logo.svg" alt="" class="brand-logo">
+    <div>
+      <div class="brand-kicker">UCAN with UCLAN</div>
+      <h1>Super League Predictions Table 2027</h1>
+    </div>
+  </header>
+
+  <nav id="nav" hidden>
+    <button data-view="predictions" class="active">My predictions</button>
+    <button data-view="table">Table</button>
+    <button data-view="admin" id="nav-admin" hidden>Admin</button>
+    <span class="spacer"></span>
+    <span id="whoami"></span>
+    <button id="logout" class="link">Log out</button>
+  </nav>
+
+  <main>
+    <div id="toast" hidden></div>
+
+    <section id="view-login" class="card narrow">
+      <h2>Log in</h2>
+      <form id="login-form">
+        <label>Name <input id="login-name" autocomplete="username" required></label>
+        <label>PIN <input id="login-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required></label>
+        <button type="submit">Log in</button>
+      </form>
+      <p class="muted">Your PIN is set by the league admin.</p>
+    </section>
+
+    <section id="view-teamname" class="card narrow" hidden>
+      <h2>Choose your team name</h2>
+      <p>This is what everyone sees in the table. You can only set it once, and it locks at the first kick-off of round 1.</p>
+      <form id="team-form">
+        <label>Team name <input id="team-name" maxlength="40" required></label>
+        <button type="submit">Save team name</button>
+      </form>
+      <button class="link" id="team-later">Decide later</button>
+    </section>
+
+    <section id="view-predictions" hidden>
+      <div class="round-bar">
+        <button id="round-prev" aria-label="Previous round">&lsaquo;</button>
+        <select id="round-select"></select>
+        <button id="round-next" aria-label="Next round">&rsaquo;</button>
+      </div>
+      <p class="muted small">Exact scores only. No draws: golden point means you must pick a winner. Each game locks at kick-off (UK time shown).</p>
+      <div id="fixture-list"></div>
+      <details class="card rules">
+        <summary>How points work</summary>
+        <ul>
+          <li>Correct winner: <b>3</b></li>
+          <li>Correct winner and your margin within 6 points of the real margin: <b>+2</b></li>
+          <li>Exact score: <b>+3</b> (maximum 8 a game)</li>
+          <li>Exact score but the wrong way round: <b>2</b></li>
+          <li>Anything else: 0</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="view-table" hidden>
+      <div class="card table-wrap">
+        <table class="league">
+          <thead>
+            <tr>
+              <th>Pos</th><th class="left">Team</th>
+              <th title="Correct winners">Win</th>
+              <th title="Correct margins (within 6)">Mgn</th>
+              <th title="Exact scores">Exact</th>
+              <th title="Exact reversed scorelines">Rev</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <p class="muted small">Win: correct winners. Mgn: correct margins (within 6). Exact: exact scores. Rev: exact reversed scorelines.</p>
+    </section>
+
+    <section id="view-admin" hidden>
+      <div class="card">
+        <h2>Results</h2>
+        <div class="round-bar">
+          <select id="admin-round"></select>
+        </div>
+        <div id="admin-fixtures"></div>
+      </div>
+      <div class="card">
+        <h2>Players</h2>
+        <ul id="admin-players"></ul>
+        <form id="player-form" class="inline">
+          <input id="player-name" placeholder="Name" required>
+          <input id="player-pin" placeholder="4-digit PIN" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
+          <button type="submit">Add player / reset PIN</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
