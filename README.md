@@ -65,3 +65,14 @@ Re-run `python scripts/fetch_superleague_fixtures.py -o data/superleague_fixture
 `python scripts/make_seed_sql.py` and run the new `supabase/seed_fixtures.sql`
 in Supabase. Fixtures are matched on their Super League match id, so kick-off
 changes are picked up and existing predictions and results are kept.
+
+## Logo and club badges
+
+* **Main logo:** save a PNG as `assets/logo.png` and the site uses it
+  everywhere automatically (header and table). Until then the interim
+  `assets/brand-logo.svg` shows. Best size: 1600 x 650 pixels (landscape,
+  about 2.5 to 1), transparent background, designed to sit on dark navy.
+* **Club badges:** loaded from the Super League website by image id (see
+  `CLUBS` in `app.js`). To host one yourself, add `assets/logos/<slug>.png`
+  and list the slug in `LOCAL_LOGOS`. If a badge cannot load, the club's
+  initials in its colours show instead.
